@@ -242,117 +242,117 @@ using namespace std;
 
 /* STACK BASED QUESTIONS  */
 
-// INFIX TO POST FIX
-string infixtopostfix(string s){
-    int i=0;
-    string ans="";
-    stack<char> st;
-    while(i<s.size()){
-        char ch= s[i];
-        if(ch>='A' && ch<='Z' ||ch>='a' && ch<='z' || ch>='0' && ch<='9' ){
-            ans+=ch;
-        }
-        else if (ch==')'){
-            while(!s.empty() && st.top()=='('){
-                ans+=st.top();
-                st.pop();
-            }
-        }
-        else if(ch=='('){
-            st.push(ch);   
-        }
-        else{
-            while(st.empty() && priority(ch) <= priority(st.top())){
-                ans+=st.top();
-                st.pop();
-            }
-            st.push(ch);
-        }
-        i++;
-    }
-    while(!st.empty()){
-        ans+=st.top();
-        st.pop();
-    }
-};
+// // INFIX TO POST FIX
+// string infixtopostfix(string s){
+//     int i=0;
+//     string ans="";
+//     stack<char> st;
+//     while(i<s.size()){
+//         char ch= s[i];
+//         if(ch>='A' && ch<='Z' ||ch>='a' && ch<='z' || ch>='0' && ch<='9' ){
+//             ans+=ch;
+//         }
+//         else if (ch==')'){
+//             while(!s.empty() && st.top()=='('){
+//                 ans+=st.top();
+//                 st.pop();
+//             }
+//         }
+//         else if(ch=='('){
+//             st.push(ch);   
+//         }
+//         else{
+//             while(st.empty() && priority(ch) <= priority(st.top())){
+//                 ans+=st.top();
+//                 st.pop();
+//             }
+//             st.push(ch);
+//         }
+//         i++;
+//     }
+//     while(!st.empty()){
+//         ans+=st.top();
+//         st.pop();
+//     }
+// };
 
-// infix to prefix
-string infixtoprefix(string s){
-    /* 1. reverse the string
-     2. convert into postfix
-     3. reverse the postfix 
-     4. getting string will be prefix
-    */
-   string revs="";
-   for(int i=s.size()-1;i>=0;i--){
-    char ch= s[i];
-    revs+=ch;
-   }
+// // infix to prefix
+// string infixtoprefix(string s){
+//     /* 1. reverse the string
+//      2. convert into postfix
+//      3. reverse the postfix 
+//      4. getting string will be prefix
+//     */
+//    string revs="";
+//    for(int i=s.size()-1;i>=0;i--){
+//     char ch= s[i];
+//     revs+=ch;
+//    }
 
-   int i=0;
-   stack<char> st;
-   string ans="";
-   while(i<revs.size()){
-    char ch= revs[i];
-    if(ch>='A' && ch<='Z' || ch>='a' && ch<='z' || ch>='0' && ch<='9'){
-        ans+=ch;
-    }
-    else if(ch=='('){
-        st.push(ch);
-    }
-    else if(ch==')'){
-        while(!st.empty() && st.top()!= '('){
-            ans+=st.top();
-            st.pop();
-        }
-        st.pop();
+//    int i=0;
+//    stack<char> st;
+//    string ans="";
+//    while(i<revs.size()){
+//     char ch= revs[i];
+//     if(ch>='A' && ch<='Z' || ch>='a' && ch<='z' || ch>='0' && ch<='9'){
+//         ans+=ch;
+//     }
+//     else if(ch=='('){
+//         st.push(ch);
+//     }
+//     else if(ch==')'){
+//         while(!st.empty() && st.top()!= '('){
+//             ans+=st.top();
+//             st.pop();
+//         }
+//         st.pop();
 
-    }
-    else if( st.empty() && priority(s[i])<=priority(st.top())){
-        ans+=st.top();
-        st.pop();
-    }
-    else{
-        st.push(ch);
-    }
-    i++;
-   }
-   while (!st.empty()){
-    ans+=st.top();
-    st.pop();
-   }
+//     }
+//     else if( st.empty() && priority(s[i])<=priority(st.top())){
+//         ans+=st.top();
+//         st.pop();
+//     }
+//     else{
+//         st.push(ch);
+//     }
+//     i++;
+//    }
+//    while (!st.empty()){
+//     ans+=st.top();
+//     st.pop();
+//    }
    
-   string answer="";
-   for(int i=ans.size()-1;i>=0;i--){
-    answer+=s[i];
-   }
-   return answer;
-};
+//    string answer="";
+//    for(int i=ans.size()-1;i>=0;i--){
+//     answer+=s[i];
+//    }
+//    return answer;
+// };
 
-// POSTFIX TO INFIX
-string postfixtoinfix(string s){
-    /* 1. What happens actually in infix that we have to push operand and if any operation comes 
-    last two operand get popped and first operation second 
-    result will single string 
-    */
-   int i=0;
-   stack<string> st;
+// // POSTFIX TO INFIX
+// string postfixtoinfix(string s){
+//     /* 1. What happens actually in infix that we have to push operand and if any operation comes 
+//     last two operand get popped and first operation second 
+//     result will single string 
+//     */
+//    int i=0;
+//    stack<string> st;
    
-   while(i<s.size()){
-    string ch= "s[i]";
-    if(ch>="A" && ch<="Z" || ch>="a"&& ch<="z" || ch>="0" && ch<="9"){
-        st.push(ch);
-    }
-    else{
-        string t1= st.top(); st.pop();
-        string t2= st.top(); st.pop();
-        string t= '('+t1+ch+t2+')';
-        st.push(t);
-    }
-    i++;
-   }
-   return st.top();
-}
+//    while(i<s.size()){
+//     string ch= "s[i]";
+//     if(ch>="A" && ch<="Z" || ch>="a"&& ch<="z" || ch>="0" && ch<="9"){
+//         st.push(ch);
+//     }
+//     else{
+//         string t1= st.top(); st.pop();
+//         string t2= st.top(); st.pop();
+//         string t= '('+t1+ch+t2+')';
+//         st.push(t);
+//     }
+//     i++;
+//    }
+//    return st.top();
+// }
 
 // prefix to infix
 string prefixtoinfix(string s)
