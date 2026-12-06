@@ -630,3 +630,32 @@ public:
         return ans;
     }
 };
+class Solution {
+public:
+    int mod = 1337;
+
+    int myPow(int a, int k) {
+        int ans = 1;
+        a %= mod;
+
+        while (k > 0) {
+            if (k % 2 == 1)
+                ans = (ans * a) % mod;
+
+            a = (a * a) % mod;
+            k /= 2;
+        }
+
+        return ans;
+    }
+
+    int superPow(int a, vector<int>& b) {
+        if (b.empty()) return 1;
+
+        int last = b.back();
+        b.pop_back();
+
+        return (myPow(superPow(a, b), 10)
+                * myPow(a, last)) % mod;
+    }
+};
