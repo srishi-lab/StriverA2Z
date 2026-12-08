@@ -675,3 +675,21 @@ public:
         return -1;
     }
 };
+class Solution {
+public:
+    int consecutiveNumbersSum(int n) {
+        int ans = 0;
+
+        for (long long k = 1; k * (k + 1) / 2 <= n; k++) {
+            long long numerator = 2LL * n / k - k + 1;
+
+            if ((2LL * n) % k == 0 &&
+                numerator > 0 &&
+                numerator % 2 == 0) {
+                ans++;
+            }
+        }
+
+        return ans;
+    }
+};
