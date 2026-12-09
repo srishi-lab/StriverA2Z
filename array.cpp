@@ -213,3 +213,140 @@ int main(){
     movezero(arr,10);
 
 }
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+struct Node {
+    int key;
+    Node* left;
+    Node* right;
+    int height;
+
+    Node(int val) {
+        key = val;
+        left = right = nullptr;
+        height = 1;
+    }
+};
+
+// Get height
+int getHeight(Node* root) {
+    if (root == nullptr) return 0;
+    return root->height;
+}
+
+// Get balance factor
+int getBalance(Node* root) {
+    if (root == nullptr) return 0;
+
+    return getHeight(root->left) -
+           getHeight(root->right);
+}
+
+// Right rotation (LL case)
+Node* rightRotate(Node* y) {
+    Node* x = y->left;
+    Node* T2 = x->right;
+
+    x->right = y;
+    y->left = T2;
+
+    y->height = 1 + max(getHeight(y->left),
+                        getHeight(y->right));
+
+    x->height = 1 + max(getHeight(x->left),
+                        getHeight(x->right));
+
+    return x;
+}
+
+// Left rotation (RR case)
+Node* leftRotate(Node* x) {
+    Node* y = x->right;
+    Node* T2 = y->left;
+
+    y->left = x;
+    x->right = T2;
+
+    x->height = 1 + max(getHeight(x->left),
+                        getHeight(x->right));
+
+    y->height = 1 + max(getHeight(y->left),
+                        getHeight(y->right));
+
+    return y;
+}
+
+// AVL insertion
+Node* insert(Node* root, int key) {
+
+    // Normal BST insertion
+    if (root == nullptr)
+        return new Node(key);
+
+    if (key < root->key)
+        root->left = insert(root->left, key);
+
+    else if (key > root->key)
+        root->right = insert(root->right, key);
+
+    else
+        return root;  // Ignore duplicates
+
+    // Update height
+    root->height = 1 + max(getHeight(root->left),
+                           getHeight(root->right));
+
+    // Check balance factor
+    int balance = getBalance(root);
+
+    // LL Case
+    if (balance > 1 && key < root->left->key)
+        return rightRotate(root);
+
+    // RR Case
+    if (balance < -1 && key > root->right->key)
+        return leftRotate(root);
+
+    // LR Case
+    if (balance > 1 && key > root->left->key) {
+        root->left = leftRotate(root->left);
+        return rightRotate(root);
+    }
+
+    // RL Case
+    if (balance < -1 && key < root->right->key) {
+        root->right = rightRotate(root->right);
+        return leftRotate(root);
+    }
+
+    return root;
+}
+
+// Inorder traversal
+void inorder(Node* root) {
+    if (root == nullptr) return;
+
+    inorder(root->left);
+    cout << root->key << " ";
+    inorder(root->right);
+}
+
+int main() {
+    Node* root = nullptr;
+
+    int arr[] = {10, 20, 15, 14, 12, 21, 25,
+                 30, 89, 36, 31, 29, 15};
+
+    for (int val : arr) {
+        root = insert(root, val);
+    }
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+
+    return 0;
+}
