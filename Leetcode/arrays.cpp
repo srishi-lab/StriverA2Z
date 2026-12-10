@@ -574,23 +574,23 @@ public:
     }
 };
 
-class Solution {
-public:
-    int mirrorReflection(int p, int q) {
-        int g = gcd(p, q);
+// class Solution {
+// public:
+//     int mirrorReflection(int p, int q) {
+//         // int g = gcd(p, q);
 
-        int m = p / g;
-        int n = q / g;
+//         int m = p / g;
+//         int n = q / g;
 
-        if (m % 2 == 0)
-            return 2;
+//         if (m % 2 == 0)
+//             return 2;
 
-        if (n % 2 == 0)
-            return 0;
+//         if (n % 2 == 0)
+//             return 0;
 
-        return 1;
-    }
-};
+//         return 1;
+//     }
+// };
 class Solution {
 public:
     string complexNumberMultiply(string num1, string num2) {
@@ -687,6 +687,39 @@ public:
                 numerator > 0 &&
                 numerator % 2 == 0) {
                 ans++;
+            }
+        }
+
+        return ans;
+    }
+};
+
+class Solution {
+public:
+    int reachNumber(int target) {
+        target = abs(target);
+
+        int k = 0;
+        long long sum = 0;
+
+        while (sum < target || (sum - target) % 2 != 0) {
+            k++;
+            sum += k;
+        }
+
+        return k;
+    }
+};
+
+class Solution {
+public:
+    int minSteps(int n) {
+        int ans = 0;
+
+        for (int i = 2; i <= n; i++) {
+            while (n % i == 0) {
+                ans += i;
+                n /= i;
             }
         }
 
