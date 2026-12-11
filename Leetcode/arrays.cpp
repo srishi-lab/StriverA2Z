@@ -726,3 +726,18 @@ public:
         return ans;
     }
 };
+
+class Solution {
+public:
+    long long waysToBuyPensPencils(int total, int cost1, int cost2) {
+        long long ans = 0;
+
+        for (long long x = 0; x <= total / cost1; x++) {
+            long long remaining = total - x * cost1;
+
+            ans += remaining / cost2 + 1;
+        }
+
+        return ans;
+    }
+};
