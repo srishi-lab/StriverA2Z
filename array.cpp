@@ -427,3 +427,15 @@ public:
         return -1;
     }
 };
+class Solution {
+public:
+    long long minimumPerimeter(long long neededApples) {
+        long long r = 1;
+
+        while (2 * r * (r + 1) * (2 * r + 1) < neededApples) {
+            r++;
+        }
+
+        return 8 * r;
+    }
+};
