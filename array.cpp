@@ -439,3 +439,43 @@ public:
         return 8 * r;
     }
 };
+
+class Solution {
+public:
+    vector<int> closestDivisors(int num) {
+
+        int a = num + 1;
+        int b = num + 2;
+
+        int x = 1, y = a;
+        int minDiff = INT_MAX;
+
+        for (int i = sqrt(a); i >= 1; i--) {
+            if (a % i == 0) {
+                int j = a / i;
+
+                if (j - i < minDiff) {
+                    minDiff = j - i;
+                    x = i;
+                    y = j;
+                }
+                break;
+            }
+        }
+
+        for (int i = sqrt(b); i >= 1; i--) {
+            if (b % i == 0) {
+                int j = b / i;
+
+                if (j - i < minDiff) {
+                    minDiff = j - i;
+                    x = i;
+                    y = j;
+                }
+                break;
+            }
+        }
+
+        return {x, y};
+    }
+};
