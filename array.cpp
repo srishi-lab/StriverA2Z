@@ -532,3 +532,37 @@ public:
         return false;
     }
 };
+class Solution {
+public:
+    int countDifferentSubsequenceGCDs(vector<int>& nums) {
+
+        int mx = *max_element(nums.begin(), nums.end());
+
+        vector<bool> present(mx + 1, false);
+
+        for (int x : nums) {
+            present[x] = true;
+        }
+
+        int ans = 0;
+
+        for (int x = 1; x <= mx; x++) {
+
+            int currentGCD = 0;
+
+            for (int j = x; j <= mx; j += x) {
+
+                if (present[j]) {
+                    currentGCD = gcd(currentGCD, j);
+                }
+
+                if (currentGCD == x) {
+                    ans++;
+                    break;
+                }
+            }
+        }
+
+        return ans;
+    }
+};
